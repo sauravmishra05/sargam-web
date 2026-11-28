@@ -6,14 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Sargam Web - Stream Music Everywhere</title>
   <meta name="description" content="Sargam Web is a modern, responsive music streaming application for browser and mobile devices." />
-  <meta name="theme-color" content="#8b5cf6" />
-  <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/webp" href="./assets/icon.webp" />
+  <link rel="apple-touch-icon" href="./assets/icon.webp" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- PWA Manifest & Meta -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#121820" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW reg failed: ', err));
+      });
+    }
+  </script>
 
   <!-- CSS Styles -->
   <link rel="stylesheet" href="./css/style.css" />
@@ -27,7 +37,7 @@
          ========================================== -->
     <aside id="sidebar">
       <a class="brand-logo" data-view="home">
-        <img src="./assets/logo.png" alt="Sargam Logo" />
+        <img src="./assets/sargam-icon.png" alt="Sargam Logo" />
         <h1>Sargam</h1>
       </a>
 
@@ -55,17 +65,46 @@
         </a>
       </div>
 
-      <!-- Android APK Download Sidebar Card -->
-      <div class="apk-card">
-        <h4>Sargam Android</h4>
-        <p>Full music library with lossless audio & offline playback.</p>
-        <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="btn-apk" style="text-decoration: none;">
+      <!-- Smart Download Sidebar Card (OS Detected) -->
+      <div class="apk-card" id="smart-download-card">
+        <h4 id="os-title">Sargam App</h4>
+        <p id="os-desc">Full music library with lossless audio & offline playback.</p>
+        <a href="./downloads/app-foss-debug.apk" id="os-download-btn" download="app-foss-debug.apk" class="btn-apk" style="text-decoration: none;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
           </svg>
-          Download APK
+          <span id="os-btn-text">Download App</span>
         </a>
       </div>
+
+      <script>
+        // OS Detection Logic
+        document.addEventListener('DOMContentLoaded', () => {
+          const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+          const title = document.getElementById('os-title');
+          const btnText = document.getElementById('os-btn-text');
+          const downloadBtn = document.getElementById('os-download-btn');
+
+          if (/windows phone/i.test(userAgent) || /windows/i.test(userAgent)) {
+            // Windows detected
+            title.textContent = "Sargam for Windows";
+            btnText.textContent = "Download .ZIP";
+            downloadBtn.href = "./downloads/Sargam-Setup.zip";
+            downloadBtn.download = "Sargam-Setup.zip";
+          } else if (/android/i.test(userAgent)) {
+            // Android detected
+            title.textContent = "Sargam for Android";
+            btnText.textContent = "Download APK";
+            downloadBtn.href = "./downloads/app-foss-debug.apk";
+            downloadBtn.download = "app-foss-debug.apk";
+          } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream || /Mac/i.test(userAgent)) {
+            // Apple devices
+            title.textContent = "Sargam for Apple";
+            btnText.textContent = "Download App";
+            downloadBtn.href = "#"; // Replace with iOS/Mac link if applicable
+          }
+        });
+      </script>
     </aside>
 
     <!-- ==========================================
@@ -81,14 +120,15 @@
         </div>
 
         <div class="top-bar-actions">
+          <button id="btn-install-pwa" class="btn-primary" style="padding: 8px 16px; font-size: 0.82rem; display: none; gap: 6px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Install App
+          </button>
           <button class="btn-secondary btn-share-action" title="Share Sargam" style="padding: 8px 16px; font-size: 0.82rem;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
             Share
           </button>
-          <span class="badge-tag">v1.0 Free</span>
-          <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem; text-decoration: none;">
-            Get Sargam App
-          </a>
+          <span class="badge-tag">v1.0 Lossless Audio</span>
         </div>
       </header>
 
@@ -98,35 +138,18 @@
         <!-- Hero Banner -->
         <div class="hero-banner">
           <div class="hero-content" style="max-width: 680px;">
-            <span class="hero-subtitle">🎵 Complete Music Experience</span>
-            <h2 class="hero-title" style="font-size: 2.1rem; line-height: 1.25; margin-bottom: 8px;">Want access to the full Sargam music library?</h2>
-            <p class="hero-desc" style="font-size: 1.05rem; font-weight: 600; color: #ffffff; margin-bottom: 4px;">
-              Download the Sargam App for the complete music experience.
-            </p>
-            <p style="font-size: 0.9rem; color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">
-              Hindi • Bhojpuri • Haryanvi • Punjabi • English &amp; more
+            <span class="hero-subtitle">🎵 Unlimited Lossless Streaming</span>
+            <h2 class="hero-title" style="font-size: 2.2rem; line-height: 1.25; margin-bottom: 8px;">Welcome to Sargam Music</h2>
+            <p class="hero-desc" style="font-size: 1.05rem; font-weight: 600; color: #ffffff; margin-bottom: 12px;">
+              Hindi • Bhojpuri • Haryanvi • Punjabi • English &amp; 10M+ Songs
             </p>
             <div class="hero-buttons">
-              <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="btn-primary" style="text-decoration: none; padding: 14px 28px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
-                </svg>
-                Download Sargam App
-              </a>
-              <button class="btn-secondary" onclick="UI.playAllTrending()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                Listen Web Player
+              <button class="btn-primary" onclick="UI.playAllTrending()" style="padding: 14px 28px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Play Trending Songs
               </button>
             </div>
           </div>
-        </div>
-
-        <!-- Small Unobtrusive App Download Banner -->
-        <div class="search-promo-bar">
-          <span>More songs available in the Sargam App</span>
-          <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="search-promo-btn">
-            Download Now →
-          </a>
         </div>
 
         <!-- Featured Playlists Section -->
@@ -175,7 +198,7 @@
           </div>
           <div class="search-promo-bar" style="margin-top: 12px;">
             <span>More songs available in the Sargam App</span>
-            <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="search-promo-btn">
+            <a href="./downloads/app-foss-debug.apk" download="app-foss-debug.apk" class="search-promo-btn">
               Download Now →
             </a>
           </div>
@@ -220,14 +243,10 @@
             <span class="hero-subtitle">Android Application</span>
             <h2 class="hero-title">Download Sargam App for Android</h2>
             <p class="hero-desc">Enjoy full-featured offline music playback, background audio, synchronized lyrics, zero advertisement interruptions, and high fidelity playback directly on your Android phone.</p>
-            <div class="hero-buttons" style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=foss" download="app-universal-release.apk" class="btn-primary" style="text-decoration: none;">
+            <div class="hero-buttons">
+              <a href="./downloads/app-foss-debug.apk" download="app-foss-debug.apk" class="btn-primary">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
-                Download FOSS APK
-              </a>
-              <a href="https://sargam-dl.sauravmishraa05.workers.dev/download?version=v13.6.6&variant=gms" download="app-universal-with-Google-Cast.apk" class="btn-secondary" style="text-decoration: none; padding: 14px 24px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
-                Download Google Cast APK
+                Download Sargam FOSS APK
               </a>
             </div>
           </div>
@@ -260,7 +279,7 @@
 
       <!-- Track Info -->
       <div class="player-track-info">
-        <img id="player-cover" class="player-cover" src="./assets/logo.png" alt="Now Playing Cover" />
+        <img id="player-cover" class="player-cover" src="./assets/sargam-icon.png" alt="Now Playing Cover" />
         <div class="player-text">
           <div id="player-title" class="player-title">Select a track</div>
           <div id="player-artist" class="player-artist">Sargam Web</div>

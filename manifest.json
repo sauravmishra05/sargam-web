@@ -1,29 +1,48 @@
 {
+  "id": "com.sargam.music.pwa",
   "name": "Sargam Music",
   "short_name": "Sargam",
+  "description": "Listen to unlimited high quality music, create playlists, and enjoy personalized AI recommendations.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0f19",
-  "theme_color": "#8b5cf6",
-  "description": "Stream full music library with lossless audio, background playback, and zero ad interruptions.",
+  "background_color": "#121820",
+  "theme_color": "#121820",
+  "orientation": "any",
+  "categories": ["music", "entertainment", "lifestyle"],
   "icons": [
     {
-      "src": "./assets/pwa-192.png",
+      "src": "./assets/sargam-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./assets/pwa-512.png",
+      "src": "./assets/sargam-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./assets/pwa-512.png",
+      "src": "./assets/icon.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/sargam-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "form_factor": "wide",
+      "label": "Sargam Music Player"
+    },
+    {
+      "src": "./assets/sargam-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Sargam Mobile Player"
     }
   ]
 }
