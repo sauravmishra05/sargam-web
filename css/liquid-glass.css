@@ -457,7 +457,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .progress-bar:focus-
   .player-artist { font-size: .7rem; }
   .player-controls { width: auto; gap: 0; }
   .control-buttons { gap: 11px; }
-  .control-buttons #btn-shuffle, .control-buttons #btn-prev, .control-buttons #btn-repeat { display: none; }
+  .control-buttons #btn-shuffle, .control-buttons #btn-repeat { display: none; }
   .btn-icon svg { width: 19px; height: 19px; }
   .btn-play-pause { width: 39px; height: 39px; }
   .progress-container { display: none; }
