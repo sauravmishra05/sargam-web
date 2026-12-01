@@ -21,9 +21,15 @@ const UI = {
       if (res.ok) {
         const data = await res.json();
         if (data && data.apkUrl) {
-          document.querySelectorAll('a[download]').forEach(link => {
+          document.querySelectorAll('a[data-apk-download="true"]').forEach(link => {
             link.href = data.apkUrl;
           });
+        }
+        if (data && data.versionName) {
+          const badge = document.getElementById('web-version-badge');
+          if (badge) {
+            badge.textContent = `v${data.versionName} Lossless Audio`;
+          }
         }
       }
     } catch (e) {
