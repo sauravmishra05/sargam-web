@@ -90,14 +90,13 @@
             // Windows detected
             title.textContent = "Sargam for Windows";
             btnText.textContent = "Download .EXE";
-            // Point to GitHub's raw download link because GitHub Pages blocks large LFS files
-            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/Sargam-Setup.exe";
-            downloadBtn.removeAttribute('download'); // Let browser handle the raw file download naturally
+            downloadBtn.href = "https://media.githubusercontent.com/media/sauravmishra05/sargam-web/main/downloads/Sargam-Setup.exe";
+            downloadBtn.removeAttribute('download');
           } else if (/android/i.test(userAgent)) {
             // Android detected
             title.textContent = "Sargam for Android";
             btnText.textContent = "Download APK";
-            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/app-foss-debug.apk";
+            downloadBtn.href = "https://media.githubusercontent.com/media/sauravmishra05/sargam-web/main/downloads/app-foss-debug.apk";
             downloadBtn.removeAttribute('download');
           } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream || /Mac/i.test(userAgent)) {
             // Apple devices
