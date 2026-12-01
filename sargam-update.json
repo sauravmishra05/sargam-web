@@ -1,7 +1,7 @@
 {
-  "versionCode": 153,
-  "versionName": "13.6.4",
-  "apkUrl": "https://sargammusic.in/downloads/app-universal-foss-debug.apk",
-  "releaseNotes": "Latest Sargam FOSS release with performance and playback improvements",
+  "versionCode": 155,
+  "versionName": "13.6.6",
+  "apkUrl": "https://sauravmishra05.github.io/sargam-web/downloads/app-universal-foss-debug.apk",
+  "releaseNotes": "Sargam 13.6.6 release with performance and playback improvements",
   "forceUpdate": false
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sargam-cache-v3';
+const CACHE_NAME = 'sargam-cache-v4';
 const urlsToCache = [
   './',
   './index.html',
@@ -9,10 +9,10 @@ const urlsToCache = [
   './js/app.js',
   './js/player.js',
   './js/ui.js',
-  './assets/logo.png',
   './assets/logo.svg',
-  './assets/pwa-192.png',
-  './assets/pwa-512.png',
+  './assets/icon.webp',
+  './assets/sargam-icon-192.png',
+  './assets/sargam-icon-512.png',
   './assets/ic_launcher-playstore.png'
 ];
 
