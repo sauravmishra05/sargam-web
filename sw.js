@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sargam-cache-v6';
+const CACHE_NAME = 'sargam-cache-v7';
 const urlsToCache = [
   './',
   './index.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.endsWith('.apk') || url.pathname.endsWith('.exe')) {
+  if (url.origin !== self.location.origin || url.pathname.endsWith('.apk')) {
     return;
   }
 

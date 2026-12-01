@@ -34,7 +34,7 @@
   <div id="app-container">
 
     <!-- ==========================================
-         1. Left Sidebar Navigation (Desktop)
+         1. Left Sidebar Navigation
          ========================================== -->
     <aside id="sidebar">
       <a class="brand-logo" data-view="home">
@@ -66,53 +66,17 @@
         </a>
       </div>
 
-      <!-- Smart Download Sidebar Card (OS Detected) -->
+      <!-- Android App Download Sidebar Card -->
       <div class="apk-card" id="smart-download-card">
-        <h4 id="os-title">Sargam App</h4>
+        <h4 id="os-title">Sargam for Android</h4>
         <p id="os-desc">Full music library with lossless audio & offline playback.</p>
         <a href="https://github.com/sauravmishra05/sargam-web/raw/main/downloads/app-foss-debug.apk" target="_blank" rel="noopener noreferrer" data-apk-download="true" id="os-download-btn" class="btn-apk" style="text-decoration: none;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
           </svg>
-          <span id="os-btn-text">Download App</span>
+          <span id="os-btn-text">Download APK (v13.6.6)</span>
         </a>
       </div>
-
-      <script>
-        // OS Detection Logic
-        document.addEventListener('DOMContentLoaded', () => {
-          const userAgent = navigator.userAgent || navigator.vendor || window.opera;
-          const title = document.getElementById('os-title');
-          const btnText = document.getElementById('os-btn-text');
-          const downloadBtn = document.getElementById('os-download-btn');
-
-          if (/windows phone/i.test(userAgent) || /windows/i.test(userAgent)) {
-            // Windows detected
-            title.textContent = "Sargam for Windows";
-            btnText.textContent = "Download .EXE";
-            // Use Github RAW to ensure proper LFS redirect
-            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/Sargam-Setup.exe";
-            downloadBtn.setAttribute('target', '_blank'); // Bypass PWA fetch interceptor
-            downloadBtn.setAttribute('rel', 'noopener noreferrer');
-            downloadBtn.removeAttribute('data-apk-download');
-            downloadBtn.removeAttribute('download');
-          } else if (/android/i.test(userAgent)) {
-            // Android detected
-            title.textContent = "Sargam for Android";
-            btnText.textContent = "Download APK (v13.6.6)";
-            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/app-foss-debug.apk";
-            downloadBtn.setAttribute('target', '_blank'); // Bypass PWA fetch interceptor
-            downloadBtn.setAttribute('rel', 'noopener noreferrer');
-            downloadBtn.removeAttribute('download');
-          } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream || /Mac/i.test(userAgent)) {
-            // Apple devices
-            title.textContent = "Sargam for Apple";
-            btnText.textContent = "Download App";
-            downloadBtn.href = "#"; // Replace with iOS/Mac link if applicable
-            downloadBtn.removeAttribute('data-apk-download');
-          }
-        });
-      </script>
     </aside>
 
     <!-- ==========================================
