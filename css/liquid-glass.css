@@ -368,7 +368,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .progress-bar:focus-
   .song-row { grid-template-columns: 30px minmax(0,1fr) 110px 55px 36px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   #app-container {
     display: flex;
     flex-direction: column;
@@ -397,7 +397,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, .progress-bar:focus-
   }
   .search-box { width: 100%; flex: 1; }
   .search-box input { min-height: 42px; font-size: .82rem; padding-right: 8px; }
-  .top-bar-actions { gap: 7px; }
+  .top-bar-actions { gap: 7px; width: auto; order: initial; justify-content: flex-end; flex: 0 0 auto; }
+  .search-box { order: initial; flex: 1 1 auto; min-width: 0; }
+  .top-bar { flex-wrap: nowrap; }
   .top-bar-actions .btn-secondary { padding: 9px 11px !important; font-size: .75rem !important; }
   .badge-tag { display: none; }
   #btn-install-pwa { padding: 8px 10px !important; font-size: .72rem !important; }
