@@ -90,8 +90,9 @@
             // Windows detected
             title.textContent = "Sargam for Windows";
             btnText.textContent = "Download .EXE";
-            downloadBtn.href = "./downloads/Sargam-Setup.exe";
-            downloadBtn.download = "Sargam-Setup.exe";
+            // Point to GitHub's raw download link because GitHub Pages blocks large LFS files
+            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/Sargam-Setup.exe";
+            downloadBtn.removeAttribute('download'); // Let browser handle the raw file download naturally
           } else if (/android/i.test(userAgent)) {
             // Android detected
             title.textContent = "Sargam for Android";
