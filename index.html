@@ -97,8 +97,8 @@
             // Android detected
             title.textContent = "Sargam for Android";
             btnText.textContent = "Download APK";
-            downloadBtn.href = "./downloads/app-foss-debug.apk";
-            downloadBtn.download = "app-foss-debug.apk";
+            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/app-foss-debug.apk";
+            downloadBtn.removeAttribute('download');
           } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream || /Mac/i.test(userAgent)) {
             // Apple devices
             title.textContent = "Sargam for Apple";
