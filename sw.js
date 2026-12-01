@@ -1,8 +1,9 @@
-const CACHE_NAME = 'sargam-cache-v1';
+const CACHE_NAME = 'sargam-cache-v2';
 const urlsToCache = [
   './',
   './index.html',
   './css/style.css',
+  './css/liquid-glass.css',
   './js/app.js',
   './js/player.js',
   './js/ui.js',
