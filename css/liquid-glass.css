@@ -516,3 +516,134 @@ button:focus-visible, a:focus-visible, input:focus-visible, .progress-bar:focus-
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   SARGAM MOTION LAYER — subtle, premium and performance-friendly
+   ───────────────────────────────────────────────────────────── */
+@keyframes sargamPageIn {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes sargamLogoIn {
+  0% { opacity: 0; transform: translate3d(0, 9px, 0) scale(.94); }
+  70% { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes sargamAmbient {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: .52; }
+  50% { transform: translate3d(-12px,9px,0) scale(1.08); opacity: .85; }
+}
+@keyframes sargamShimmer {
+  0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+  18% { opacity: .55; }
+  55%, 100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+}
+@keyframes sargamEqualizer {
+  0%, 100% { transform: scaleY(.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes sargamPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184,243,107,0); }
+  50% { box-shadow: 0 0 0 7px rgba(184,243,107,.07); }
+}
+
+/* First impression: short entrance, then the UI stays still. */
+#sidebar .brand-logo { animation: sargamLogoIn .65s cubic-bezier(.2,.75,.25,1) both; }
+#main-content > .top-bar { animation: sargamPageIn .55s .05s both; }
+#view-home .hero-banner {
+  animation: sargamPageIn .72s .12s cubic-bezier(.2,.75,.25,1) both;
+  isolation: isolate;
+  overflow: hidden;
+}
+#view-home .hero-banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 42%;
+  aspect-ratio: 1;
+  right: 8%;
+  top: -52%;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(130,231,220,.2),rgba(167,139,250,.08) 42%,transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+  animation: sargamAmbient 9s ease-in-out infinite;
+}
+#view-home .hero-banner::after {
+  animation: sargamAmbient 8s ease-in-out infinite reverse;
+}
+
+/* Stagger only the first visible cards; no continuous movement. */
+#view-home .music-card,
+#view-home .song-row,
+#view-categories .category-card {
+  animation: sargamPageIn .48s both;
+}
+#view-home .music-card:nth-child(1), #view-categories .category-card:nth-child(1) { animation-delay: .04s; }
+#view-home .music-card:nth-child(2), #view-categories .category-card:nth-child(2) { animation-delay: .09s; }
+#view-home .music-card:nth-child(3), #view-categories .category-card:nth-child(3) { animation-delay: .14s; }
+#view-home .music-card:nth-child(4), #view-categories .category-card:nth-child(4) { animation-delay: .19s; }
+#view-home .music-card:nth-child(5), #view-categories .category-card:nth-child(5) { animation-delay: .24s; }
+#view-home .music-card:nth-child(6), #view-categories .category-card:nth-child(6) { animation-delay: .29s; }
+#view-home .song-row:nth-child(-n+6) { animation-delay: calc(var(--row-index, 0) * 35ms); }
+
+/* A soft light sweep on the main call-to-action. */
+.hero-buttons .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.hero-buttons .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -35%;
+  width: 24%;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  pointer-events: none;
+  animation: sargamShimmer 5.8s ease-in-out 1.2s infinite;
+}
+.btn-play-pause:active, .card-play-btn:active { transform: scale(.92); }
+
+/* Now-playing indicator: animated equalizer bars, only while a track plays. */
+.song-row.playing .song-index {
+  color: transparent;
+  position: relative;
+}
+.song-row.playing .song-index::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 16px;
+  transform: translate(-50%,-50%);
+  background:
+    linear-gradient(#b8f36b,#b8f36b) 0 100%/3px 70% no-repeat,
+    linear-gradient(#82e7dc,#82e7dc) 6px 100%/3px 100% no-repeat,
+    linear-gradient(#b8f36b,#b8f36b) 12px 100%/3px 48% no-repeat;
+  transform-origin: center bottom;
+  animation: sargamEqualizer .72s ease-in-out infinite;
+}
+.song-row.playing .song-index::after {
+  background-size: 3px 70%,3px 100%,3px 48%;
+  background-position: 0 100%,6px 100%,12px 100%;
+}
+
+/* Active player gets a restrained glow rather than a distracting loop. */
+#player-bar.is-playing .player-cover,
+#player-bar.playing .player-cover { animation: sargamPulse 2.8s ease-in-out infinite; }
+
+/* Keep the app calm for users who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .brand-logo,
+  #main-content > .top-bar,
+  #view-home .hero-banner,
+  #view-home .music-card,
+  #view-home .song-row,
+  #view-categories .category-card,
+  #view-home .hero-banner::before,
+  #view-home .hero-banner::after,
+  .hero-buttons .btn-primary::after,
+  .song-row.playing .song-index::after,
+  #player-bar.is-playing .player-cover,
+  #player-bar.playing .player-cover {
+    animation: none !important;
+  }
+}
