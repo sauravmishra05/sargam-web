@@ -90,15 +90,16 @@
             // Windows detected
             title.textContent = "Sargam for Windows";
             btnText.textContent = "Download .EXE";
-            // Use jsdelivr CDN to bypass all github limits
-            downloadBtn.href = "https://cdn.jsdelivr.net/gh/sauravmishra05/sargam-web@main/downloads/Sargam-Setup.exe";
+            // Use Github RAW to ensure proper LFS redirect
+            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/Sargam-Setup.exe";
+            downloadBtn.setAttribute('target', '_blank'); // Bypass PWA fetch interceptor
             downloadBtn.removeAttribute('download');
           } else if (/android/i.test(userAgent)) {
             // Android detected
             title.textContent = "Sargam for Android";
             btnText.textContent = "Download APK";
-            // Use jsdelivr CDN to bypass all github limits
-            downloadBtn.href = "https://cdn.jsdelivr.net/gh/sauravmishra05/sargam-web@main/downloads/app-foss-debug.apk";
+            downloadBtn.href = "https://github.com/sauravmishra05/sargam-web/raw/main/downloads/app-foss-debug.apk";
+            downloadBtn.setAttribute('target', '_blank'); // Bypass PWA fetch interceptor
             downloadBtn.removeAttribute('download');
           } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream || /Mac/i.test(userAgent)) {
             // Apple devices
