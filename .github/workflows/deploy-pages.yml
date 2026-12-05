@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          lfs: true
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -34,7 +36,7 @@ jobs:
           cp index.html manifest.json sw.js sargam-update.json update.json _site/
           cp -R css js assets _site/
           mkdir -p _site/downloads
-          cp downloads/app-foss-debug.apk _site/downloads/
+          cp downloads/app-foss-release.apk _site/downloads/
           touch _site/.nojekyll
 
       - name: Upload website artifact
